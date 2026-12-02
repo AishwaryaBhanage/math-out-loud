@@ -1,0 +1,30 @@
+{
+  "tags": [
+    "math",
+    "mfrac",
+    "mi",
+    "mn",
+    "mo",
+    "mroot",
+    "mrow",
+    "mspace",
+    "msqrt",
+    "msub",
+    "msubsup",
+    "msup"
+  ],
+  "counts": {
+    "math": 34,
+    "mrow": 80,
+    "mfrac": 10,
+    "mn": 35,
+    "msup": 14,
+    "mi": 85,
+    "mo": 60,
+    "msqrt": 5,
+    "mroot": 1,
+    "msub": 6,
+    "msubsup": 8,
+    "mspace": 2
+  }
+}

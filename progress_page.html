@@ -1,0 +1,207 @@
+<title>Math Reader Progress</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column; status first, then the pipeline as a vertical sequence, then detail. */
+:root {
+  --bg: #f5f6fa; --surface: #ffffff; --fg: #1b1f33; --muted: #5b6180; --line: #dcdfec;
+  --accent: #3546c4;
+  --done: #1d7a4f; --done-bg: #e2f3ea;
+  --doing: #8a5a00; --doing-bg: #fbefd2;
+  --todo: #5b6180; --todo-bg: #e9ebf3;
+  --bad: #b3261e; --bad-bg: #fbe5e3;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #12141f; --surface: #1b1e2d; --fg: #e8eaf6; --muted: #a0a6c4; --line: #2f3348;
+  --accent: #9aa6ff;
+  --done: #6fd3a0; --done-bg: #173527; --doing: #f0c466; --doing-bg: #3a2e10;
+  --todo: #a0a6c4; --todo-bg: #262a3d; --bad: #ff9e96; --bad-bg: #40191a;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #12141f; --surface: #1b1e2d; --fg: #e8eaf6; --muted: #a0a6c4; --line: #2f3348;
+  --accent: #9aa6ff;
+  --done: #6fd3a0; --done-bg: #173527; --doing: #f0c466; --doing-bg: #3a2e10;
+  --todo: #a0a6c4; --todo-bg: #262a3d; --bad: #ff9e96; --bad-bg: #40191a;
+  color-scheme: dark }
+
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.page { max-width: 46rem; margin: 0 auto; padding-block: 2.5rem 4rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 2.75rem; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.2; }
+h1 { font-size: 2rem; font-weight: 600; }
+h2 { font-size: 1.25rem; font-weight: 600; }
+h3 { font-size: 1rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 1rem; }
+.meta { color: var(--muted); font-size: 0.9rem; }
+.lede { font-size: 1.05rem; max-width: 40rem; }
+code, .mono { font-family: var(--mono); font-size: 0.88em; }
+
+.pill { display: inline-block; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.15rem 0.55rem; border-radius: 999px; white-space: nowrap; }
+.pill.done { color: var(--done); background: var(--done-bg); }
+.pill.doing { color: var(--doing); background: var(--doing-bg); }
+.pill.todo { color: var(--todo); background: var(--todo-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1px;
+  background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.facts div { background: var(--surface); padding: 0.9rem 1rem; display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.facts dt { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--display); font-size: 1.3rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.facts small { color: var(--muted); font-size: 0.8rem; }
+
+.trace { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.1rem;
+  display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.5rem 1rem; font-size: 0.95rem; }
+.trace dt { color: var(--muted); font-size: 0.8rem; padding-top: 0.15rem; }
+.trace dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.trace .lost { color: var(--bad); text-decoration: line-through; }
+
+ol.steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+ol.steps li { display: grid; grid-template-columns: 1.75rem 1fr auto; gap: 0.25rem 0.75rem; align-items: baseline;
+  padding: 0.75rem 0; border-top: 1px solid var(--line); }
+ol.steps li:last-child { border-bottom: 1px solid var(--line); }
+ol.steps .n { font-family: var(--mono); color: var(--muted); font-size: 0.85rem; }
+ol.steps .what { min-width: 0; }
+ol.steps .what span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+ul.plain { margin: 0; padding-left: 1.15rem; display: flex; flex-direction: column; gap: 0.5rem; }
+ul.plain li { max-width: 40rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.5rem; }
+.two > div { display: flex; flex-direction: column; gap: 0.6rem; min-width: 0; }
+
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+th, td { text-align: left; padding: 0.55rem 0.75rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+td.when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.now td { background: color-mix(in srgb, var(--accent) 9%, transparent); }
+tr.now td:first-child { padding-left: 0.6rem; }
+a { color: var(--accent); }
+</style>
+
+<div class="page">
+
+<header style="display:flex;flex-direction:column;gap:0.75rem">
+  <p class="meta">TensorTonic × Gradium Voice Challenge · theme "Say it right" · updated 1 December 2026</p>
+  <h1>Self-verifying math reader</h1>
+  <p class="lede">It takes an equation written in LaTeX, speaks it with a Gradium voice, then listens to its own audio to confirm the equation was said correctly, including which parts are grouped together. It is for blind and low-vision STEM students.</p>
+</header>
+
+<section>
+  <h2>Where things stand</h2>
+  <p>The groundwork is built and the first live Gradium calls work. Nothing reads an equation aloud end to end yet. We are a few days behind the plan: the first week was meant to finish with a baseline and a drafted dataset, and neither exists yet.</p>
+  <dl class="facts" style="margin:0">
+    <div><dt>Deadline</dt><dd>20 Dec</dd><small>9 PM IST · 19 days left</small></div>
+    <div><dt>Credits left</dt><dd>119,870</dd><small>of 120,000, as of 29 Nov</small></div>
+    <div><dt>Local tests</dt><dd>16 / 16</dd><small>all zero-credit</small></div>
+    <div><dt>In the notebook</dt><dd>2 files</dd><small>no saved version yet</small></div>
+  </dl>
+</section>
+
+<section>
+  <h2>The first live call, and what it exposed</h2>
+  <p>We sent one phrase through Gradium's streaming voice and transcribed the audio back. The last word went missing.</p>
+  <dl class="trace" style="margin:0">
+    <dt>LaTeX</dt><dd class="mono">\frac{x^2+1}{2}</dd>
+    <dt>Sent</dt><dd>x squared plus one, all over two.</dd>
+    <dt>Heard back</dt><dd>x squared plus one all over <span class="lost">two</span></dd>
+    <dt>Session</dt><dd class="mono">HHQx62-offM</dd>
+  </dl>
+  <p><strong>Update 1 Dec:</strong> listening to a normal (REST) speech clip of the same phrase, "two" is clearly spoken, so the voice is fine. The transcribed clip was the <em>streamed</em> one, which our code rebuilds. Still open: did our rebuild trim the ending, or did Gradium's transcriber drop the word? The next test transcribes both clips, with and without 1 s of trailing silence. Only if the REST clip also loses "two" is this a Gradium finding.</p>
+</section>
+
+<section>
+  <h2>Pipeline</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><div class="what">Convert LaTeX to a structure tree<span>Uses latex2mathml, with four checks that reject bad or unsupported conversions. 34 of 34 probe equations pass, but Claude wrote them; rerun on the real dataset to count.</span></div><span class="pill done">Done</span></li>
+    <li><span class="n">2</span><div class="what">Tidy the tree and flag ambiguous notation<span>Pair brackets, attach sum and integral bodies, flag the seven ambiguous patterns such as <code>a/bc</code>.</span></div><span class="pill todo">Next</span></li>
+    <li><span class="n">3</span><div class="what">Write the spoken form<span>With and without grouping cues ("end fraction", "end root"), plus a check that no symbol is dropped.</span></div><span class="pill todo">Not started</span></li>
+    <li><span class="n">4</span><div class="what">Speak with Gradium<span>Client works for REST and streaming calls. No designed voice yet.</span></div><span class="pill doing">Partly</span></li>
+    <li><span class="n">5</span><div class="what">Transcribe and check the words<span>Transcription works but dropped a final word in the first test. The checker itself is not written.</span></div><span class="pill bad">Problem found</span></li>
+    <li><span class="n">6</span><div class="what">Retry when a check fails<span>Alternative phrasing, stronger cues, slower delivery.</span></div><span class="pill todo">Not started</span></li>
+    <li><span class="n">7</span><div class="what">Print the receipt<span>A pass, fail or flagged line per construct, because judges cannot hear saved audio.</span></div><span class="pill todo">Not started</span></li>
+  </ol>
+</section>
+
+<section>
+  <h2>Built so far</h2>
+  <ul class="plain">
+    <li><strong>Call log and budget guard.</strong> Every Gradium call is recorded with its session ID and cost, and a call that would pass the credit limit is refused.</li>
+    <li><strong>Gradium client.</strong> Speech over REST and streaming, transcription and the credits check, with retries. Confirmed working in the notebook on 29 Nov.</li>
+    <li><strong>Mock client.</strong> Stands in for Gradium so all logic can be built and tested without spending credits.</li>
+    <li><strong>LaTeX conversion with checks.</strong> Catches dropped symbols, split numbers, flattened fractions and unknown commands.</li>
+    <li><strong>Conversion probe.</strong> 34 in-scope equations pass, 9 out-of-scope inputs are rejected with a reason, and all 7 ambiguous notations stay ambiguous after conversion, so they can still be flagged.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>What the live calls taught us</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Question</th><th>Answer</th></tr></thead>
+    <tbody>
+      <tr><td>Credits available</td><td>120,000, not the 145,000 the contest page states.</td></tr>
+      <tr><td>Speech price</td><td>Confirmed at 1 credit per character.</td></tr>
+      <tr><td>Transcription price</td><td>Unclear. About 18 credits for 3.3 seconds, which is more than either published rate.</td></tr>
+      <tr><td>Session ID on streaming calls</td><td>No header. A <code>request_id</code> of the same format comes back. Needs confirming with Gradium.</td></tr>
+      <tr><td>Per-word timings</td><td>Not provided. The whole sentence returns as one segment, so pause checking needs audio analysis.</td></tr>
+      <tr><td>Time to first audio</td><td>0.03 seconds, which is probably a silent first chunk. We now also measure time to first audible sound.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Next</h2>
+  <div class="two">
+    <div>
+      <h3>You, in the notebook</h3>
+      <ul class="plain">
+        <li>Done: listened, and "two" is spoken in the REST clip.</li>
+        <li>Run the test cell that transcribes the REST and streamed clips, with and without padding.</li>
+        <li>Send back everything the cell prints.</li>
+        <li>Start the equation dataset and lock the TEST set.</li>
+        <li>Ask on the Gradium Discord whether <code>request_id</code> is the session ID.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Claude, at zero credits</h3>
+      <ul class="plain">
+        <li>Tree tidying: bracket pairing, sum and integral bodies.</li>
+        <li>Flag detector for the seven ambiguous patterns.</li>
+        <li>Spoken-form generator, with and without grouping cues.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Schedule</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Dates</th><th>Goal</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td class="when">26–30 Nov</td><td>Setup, live calls, conversion probe, baseline, dataset drafted</td><td><span class="pill doing">Partly done</span></td></tr>
+      <tr class="now"><td class="when">1–7 Dec</td><td>Tree, flags, spoken forms, speak, word check</td><td><span class="pill doing">Now</span></td></tr>
+      <tr><td class="when">8–14 Dec</td><td>Retry ladder, designed voice, hand labels, TEST run on 14 Dec</td><td><span class="pill todo">Ahead</span></td></tr>
+      <tr><td class="when">15–18 Dec</td><td>Findings, video, feedback form, first submission by 17 Dec</td><td><span class="pill todo">Ahead</span></td></tr>
+      <tr><td class="when">19 Dec</td><td>Final submission</td><td><span class="pill todo">Ahead</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section>
+  <h2>Decisions so far</h2>
+  <ul class="plain">
+    <li><strong>Math reader, not a medication reader.</strong> The first plan was a verified prescription reader; it was replaced by the math reader.</li>
+    <li><strong>MathML is the single internal structure.</strong> LaTeX is converted once, and every later step works on that tree.</li>
+    <li><strong>No MathCAT baseline in the contest entry.</strong> It cannot be installed in the notebook. It is noted as future work.</li>
+    <li><strong>No OpenAI key for now.</strong> Nothing in the pipeline needs a language model, and only Gradium's voice can be measured.</li>
+    <li><strong>Ambiguous notation is flagged, never guessed.</strong> Flagged items are read literally with a spoken notice.</li>
+  </ul>
+  <p class="meta">Contest rule: code and findings must not be shared with other teams before 20 December. Keep this page private.</p>
+</section>
+
+</div>

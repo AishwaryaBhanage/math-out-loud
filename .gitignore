@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.wav
+gradium_calls.jsonl
+.DS_Store

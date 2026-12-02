@@ -1,0 +1,340 @@
+{
+  "in_scope": [
+    {
+      "construct": "fraction",
+      "latex": "\\frac{1}{2}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mfrac (mrow 1) (mrow 2))))"
+    },
+    {
+      "construct": "fraction",
+      "latex": "\\frac{x^2+1}{2}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mfrac (mrow (msup x 2) + 1) (mrow 2))))"
+    },
+    {
+      "construct": "fraction",
+      "latex": "\\frac{a+b}{c-d}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mfrac (mrow a + b) (mrow c - d))))"
+    },
+    {
+      "construct": "fraction",
+      "latex": "\\frac{1}{1+\\frac{1}{x}}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mfrac (mrow 1) (mrow 1 + (mfrac (mrow 1) (mrow x))))))"
+    },
+    {
+      "construct": "fraction",
+      "latex": "\\frac{\\alpha}{\\beta+\\gamma}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mfrac (mrow α) (mrow β + γ))))"
+    },
+    {
+      "construct": "power",
+      "latex": "x^2",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msup x 2)))"
+    },
+    {
+      "construct": "power",
+      "latex": "x^{n+1}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msup x (mrow n + 1))))"
+    },
+    {
+      "construct": "power",
+      "latex": "e^{-x^2}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msup e (mrow - (msup x 2)))))"
+    },
+    {
+      "construct": "power",
+      "latex": "2^{3^4}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msup 2 (mrow (msup 3 4)))))"
+    },
+    {
+      "construct": "power",
+      "latex": "(a+b)^{2n}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow ( a + b (msup ) (mrow 2 n))))"
+    },
+    {
+      "construct": "root",
+      "latex": "\\sqrt{x}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msqrt (mrow x))))"
+    },
+    {
+      "construct": "root",
+      "latex": "\\sqrt{x+1}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msqrt (mrow x + 1))))"
+    },
+    {
+      "construct": "root",
+      "latex": "\\sqrt[3]{x}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mroot (mrow x) 3)))"
+    },
+    {
+      "construct": "root",
+      "latex": "\\sqrt{\\frac{a}{b}}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msqrt (mrow (mfrac (mrow a) (mrow b))))))"
+    },
+    {
+      "construct": "root",
+      "latex": "\\sqrt{1+\\sqrt{x}}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msqrt (mrow 1 + (msqrt (mrow x))))))"
+    },
+    {
+      "construct": "subscript",
+      "latex": "x_i",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msub x i)))"
+    },
+    {
+      "construct": "subscript",
+      "latex": "a_{i+1}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msub a (mrow i + 1))))"
+    },
+    {
+      "construct": "subscript",
+      "latex": "x_{i_j}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msub x (mrow (msub i j)))))"
+    },
+    {
+      "construct": "subscript",
+      "latex": "x_i^2",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup x i 2)))"
+    },
+    {
+      "construct": "subscript",
+      "latex": "x^2_i",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup x i 2)))"
+    },
+    {
+      "construct": "brackets",
+      "latex": "(a+b)(c-d)",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow ( a + b ) ( c - d )))"
+    },
+    {
+      "construct": "brackets",
+      "latex": "\\left(\\frac{a}{b}\\right)^{n-1}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msup (mrow ( (mfrac (mrow a) (mrow b)) )) (mrow n - 1))))"
+    },
+    {
+      "construct": "brackets",
+      "latex": "[a(b+c)]^2",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow [ a ( b + c ) (msup ] 2)))"
+    },
+    {
+      "construct": "brackets",
+      "latex": "((x+1)^2+1)^2",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow ( ( x + 1 (msup ) 2) + 1 (msup ) 2)))"
+    },
+    {
+      "construct": "brackets",
+      "latex": "\\left[\\frac{x}{y}\\right]",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (mrow [ (mfrac (mrow x) (mrow y)) ])))"
+    },
+    {
+      "construct": "sum/integral",
+      "latex": "\\sum_{i=1}^{n} a_i",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup ∑ (mrow i = 1) (mrow n)) (msub a i)))"
+    },
+    {
+      "construct": "sum/integral",
+      "latex": "\\sum_{k=0}^{\\infty} \\frac{x^k}{k!}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup ∑ (mrow k = 0) (mrow ∞)) (mfrac (mrow (msup x k)) (mrow k !))))"
+    },
+    {
+      "construct": "sum/integral",
+      "latex": "\\int_0^1 x^2 \\, dx",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup ∫ 0 1) (msup x 2) (mspace) d x))"
+    },
+    {
+      "construct": "sum/integral",
+      "latex": "\\int_{a}^{b} \\sin x \\, dx",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup ∫ (mrow a) (mrow b)) sin x (mspace) d x))"
+    },
+    {
+      "construct": "sum/integral",
+      "latex": "\\sum_{i=1}^{n} \\sum_{j=1}^{m} a_{ij}",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup ∑ (mrow i = 1) (mrow n)) (msubsup ∑ (mrow j = 1) (mrow m)) (msub a (mrow i j))))"
+    },
+    {
+      "construct": "tokens",
+      "latex": "\\sin(\\theta) + \\cos(\\theta)",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow sin ( θ ) + cos ( θ )))"
+    },
+    {
+      "construct": "tokens",
+      "latex": "\\log(x) - \\ln(y)",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow log ( x ) - ln ( y )))"
+    },
+    {
+      "construct": "tokens",
+      "latex": "\\alpha \\cdot \\beta \\times 2.5",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow α · β × 2.5))"
+    },
+    {
+      "construct": "tokens",
+      "latex": "x \\le y \\pm \\pi",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow x ≤ y ± π))"
+    }
+  ],
+  "flags": [
+    {
+      "latex": "\\sin x^2",
+      "why": "power of the argument or of the function",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow sin (msup x 2)))"
+    },
+    {
+      "latex": "f^{-1}(x)",
+      "why": "inverse or reciprocal",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msup f (mrow - 1)) ( x )))"
+    },
+    {
+      "latex": "a/bc",
+      "why": "slash followed by juxtaposition",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow a / b c))"
+    },
+    {
+      "latex": "f(x+1)",
+      "why": "function application or multiplication",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow f ( x + 1 )))"
+    },
+    {
+      "latex": "\\sin ab",
+      "why": "function argument longer than one term",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow sin a b))"
+    },
+    {
+      "latex": "\\sum_{i=1}^n a_i + b",
+      "why": "does the sum's body include '+ b'",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow (msubsup ∑ (mrow i = 1) n) (msub a i) + b))"
+    },
+    {
+      "latex": "2\\frac{1}{2}",
+      "why": "mixed number or product",
+      "status": "OK",
+      "message": "",
+      "shape": "(math (mrow 2 (mfrac (mrow 1) (mrow 2))))"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "latex": "\\begin{matrix}a&b\\\\c&d\\end{matrix}",
+      "status": "UNSUPPORTED",
+      "message": "unsupported character '&' at position 15"
+    },
+    {
+      "latex": "\\text{if } x",
+      "status": "UNSUPPORTED",
+      "message": "unsupported command \\text at position 0"
+    },
+    {
+      "latex": "x'",
+      "status": "UNSUPPORTED",
+      "message": "unsupported character \"'\" at position 1"
+    },
+    {
+      "latex": "\\foo{x}",
+      "status": "UNSUPPORTED",
+      "message": "unsupported command \\foo at position 0"
+    },
+    {
+      "latex": "\\frac{1}{",
+      "status": "CONVERSION_FAILED",
+      "message": "converter error: NoAvailableTokensError"
+    },
+    {
+      "latex": "\\lim_{x \\to 0} x",
+      "status": "UNSUPPORTED",
+      "message": "unsupported command \\lim at position 0"
+    },
+    {
+      "latex": "\\vec{v}",
+      "status": "UNSUPPORTED",
+      "message": "unsupported command \\vec at position 0"
+    },
+    {
+      "latex": "\\binom{n}{k}",
+      "status": "UNSUPPORTED",
+      "message": "unsupported command \\binom at position 0"
+    },
+    {
+      "latex": "",
+      "status": "UNSUPPORTED",
+      "message": "empty input"
+    }
+  ]
+}
