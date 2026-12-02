@@ -205,3 +205,29 @@ def test_coverage_check_catches_a_dropped_symbol():
     tokens = to_spoken(tree, "B")
     with pytest.raises(CoverageError):
         check_coverage(tree, tokens[:-1])
+
+
+# -- word check ----------------------------------------------------------
+
+from checker import check_words, normalize
+
+
+def test_real_transcripts_from_the_notebook():
+    expected = "x squared plus one all over two".split()
+    assert check_words(expected, "x squared plus one all over two.").ok       # 2 Dec, sessions F6DOlM2TOYA etc.
+    dropped = check_words(expected, "x squared plus one all over")            # 28 Nov, session HHQx62-offM
+    assert not dropped.ok and dropped.differences == [("missing", ["two"], [])]
+
+
+def test_digits_are_spelled_out_but_soundalikes_are_not_forgiven():
+    assert normalize("X^2 + 1, over 2.5") == "x two one over two point five".split()
+    wrong = check_words(["y", "plus", "b"], "why plus d")
+    assert [d[0] for d in wrong.differences] == ["changed", "changed"]
+
+
+def test_expected_words_from_the_reader_match_themselves():
+    reading = read(r"\frac{x+1}{y} = 2", "C")
+    from speech import speech_text
+    assert check_words(expected_words(reading.tokens), speech_text(reading.tokens, breaks=False)).ok
+    # if the voice ever read a break tag aloud, the check would catch it
+    assert not check_words(expected_words(reading.tokens), reading.text).ok

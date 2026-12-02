@@ -13,7 +13,7 @@ from pathlib import Path
 TTS_CREDITS_PER_CHAR = 1
 # Speech-to-text: the contest FAQ says 3 per second, the Gradium docs say 2.
 # We budget at 3 until the real cost is measured with the credits endpoint.
-STT_CREDITS_PER_SECOND = 3
+STT_CREDITS_PER_SECOND = 5   # measured 2 Dec: 76 credits for 15.4 s of audio (about 4.9 per second)
 
 
 class BudgetExceeded(RuntimeError):
