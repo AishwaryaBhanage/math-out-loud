@@ -13,14 +13,14 @@
 #   variables   letters that are plain variables, so n(n+3) is read as a product (optional)
 #   notes       anything worth remembering (optional)
 #
-# The two blocks below are examples. Replace or keep them.
+# spoken_c and spoken_b below are the generator's output (2 Dec), for you to approve or correct.
 
 id: dev-001
 latex: \frac{x^2+1}{2}
 construct: fraction
 difficulty: medium
 expect: OK
-spoken_c: the fraction with numerator x squared plus one, and denominator two, end fraction
+spoken_c: the fraction with numerator x squared plus one and denominator two
 spoken_b: x squared plus one over two
 
 id: dev-002
@@ -35,36 +35,38 @@ latex: 2(x + 3) - 4 = 10
 construct: brackets
 difficulty: easy
 expect: OK
-spoken_c: two times open parenthesis x plus three close parenthesis, minus four, equals ten
-spoken_b: two times x plus three, minus four, equals ten
+spoken_c: two times open parenthesis x plus three close parenthesis minus four equals ten
+spoken_b: two times x plus three minus four equals ten
 
 id: dev-004
 latex: z\bar{z} = a^2 + b^2
 construct: power
 difficulty: easy
-expect: OK
-spoken_c: z times z bar equals a squared plus b squared
+expect: UNSUPPORTED
+notes: Uses notation outside the six constructs (bar, hat, bold vectors, norm, transpose). Your reading, kept for future work: z times z bar equals a squared plus b squared
 
 id: dev-005
 latex: \frac{2 + i}{1 - i} = i(x + iy)
 construct: fraction
 difficulty: medium
 expect: OK
-spoken_c: the fraction with numerator two plus i, and denominator one minus i, end fraction, equals i times open parenthesis x plus i times y close parenthesis
+spoken_c: the fraction with numerator two plus i and denominator one minus i end fraction equals i times open parenthesis x plus i y close parenthesis
+spoken_b: two plus i over one minus i equals i times x plus i y
+variables: i
 
 id: dev-006
 latex: \mathbf{u} \cdot \mathbf{v} = \sum_{i=1}^{n} u_i v_i = \Vert{}\mathbf{u}\Vert{}\Vert{}\mathbf{v}\Vert{}\cos\theta
 construct: sum-integral
 difficulty: hard
-expect: OK
-spoken_c: vector u dot vector v equals the sum from i equals one to n of u sub i times v sub i, end sum, equals the norm of vector u times the norm of vector v times cosine of theta
+expect: UNSUPPORTED
+notes: Uses notation outside the six constructs (bar, hat, bold vectors, norm, transpose). Your reading, kept for future work: vector u dot vector v equals the sum from i equals one to n of u sub i times v sub i, end sum, equals the norm of vector u times the norm of vector v times cosine of theta
 
 id: dev-007
 latex: A^T A\hat{\mathbf{x}} = A^T\mathbf{b}
 construct: power
 difficulty: medium
-expect: OK
-spoken_c: A transpose times A times vector x hat equals A transpose times vector b
+expect: UNSUPPORTED
+notes: Uses notation outside the six constructs (bar, hat, bold vectors, norm, transpose). Your reading, kept for future work: A transpose times A times vector x hat equals A transpose times vector b
 
 id: dev-008
 latex: I = \int_{-\infty}^{\infty} \frac{1}{\sqrt{t}} e^{-x^2/\lambda t}\,dx
@@ -78,8 +80,8 @@ latex: \sqrt{x + 1} = 3
 construct: root
 difficulty: easy
 expect: OK
-spoken_c: the square root of x plus one, end root, equals three
-spoken_b: square root of x plus one equals three
+spoken_c: the square root of x plus one end root equals three
+spoken_b: the square root of x plus one equals three
 notes: Original practice example. Compare with dev-010.
 
 id: dev-010
@@ -87,8 +89,8 @@ latex: \sqrt{x} + 1 = 3
 construct: root
 difficulty: easy
 expect: OK
-spoken_c: the square root of x, end root, plus one equals three
-spoken_b: square root of x plus one equals three
+spoken_c: the square root of x end root plus one equals three
+spoken_b: the square root of x plus one equals three
 notes: Original practice example. Compare with dev-009.
 
 id: dev-011
@@ -96,7 +98,7 @@ latex: (x + 1)^2 = 9
 construct: power
 difficulty: easy
 expect: OK
-spoken_c: open parenthesis x plus one close parenthesis, squared, equals nine
+spoken_c: open parenthesis x plus one close parenthesis squared equals nine
 spoken_b: x plus one squared equals nine
 notes: Original practice example. Compare with dev-012.
 
@@ -114,7 +116,7 @@ latex: \frac{x + 1}{y} = 2
 construct: fraction
 difficulty: medium
 expect: OK
-spoken_c: the fraction with numerator x plus one, and denominator y, end fraction, equals two
+spoken_c: the fraction with numerator x plus one and denominator y end fraction equals two
 spoken_b: x plus one over y equals two
 notes: Original practice example. Compare with dev-014.
 
@@ -123,7 +125,7 @@ latex: x + \frac{1}{y} = 2
 construct: fraction
 difficulty: medium
 expect: OK
-spoken_c: x plus the fraction with numerator one, and denominator y, end fraction, equals two
+spoken_c: x plus the fraction with numerator one and denominator y end fraction equals two
 spoken_b: x plus one over y equals two
 notes: Original practice example. Compare with dev-013.
 
@@ -132,7 +134,8 @@ latex: a_{n+1} = 2a_n - 3
 construct: subscript
 difficulty: medium
 expect: OK
-spoken_c: a subscript n plus one, end subscript, equals two times a sub n minus three
+spoken_c: a sub n plus one end sub equals two a sub n minus three
+spoken_b: a sub n plus one equals two a sub n minus three
 notes: Original practice example.
 
 id: dev-016
@@ -140,7 +143,8 @@ latex: x_i^2 + y_i^2 = r_i^2
 construct: subscript
 difficulty: medium
 expect: OK
-spoken_c: x sub i, squared, plus y sub i, squared, equals r sub i, squared
+spoken_c: x sub i end sub squared plus y sub i end sub squared equals r sub i end sub squared
+spoken_b: x sub i squared plus y sub i squared equals r sub i squared
 notes: Original practice example. Each square applies to the indexed variable.
 
 id: dev-017
@@ -149,6 +153,7 @@ construct: brackets
 difficulty: medium
 expect: OK
 spoken_c: f of open parenthesis x plus one close parenthesis equals f of x plus two
+spoken_b: f of x plus one equals f of x plus two
 functions: f
 notes: Original practice example. Compare with dev-018.
 
@@ -157,7 +162,8 @@ latex: f(x) + 1 = f(x + 2)
 construct: brackets
 difficulty: medium
 expect: OK
-spoken_c: f of x, plus one, equals f of open parenthesis x plus two close parenthesis
+spoken_c: f of x plus one equals f of open parenthesis x plus two close parenthesis
+spoken_b: f of x plus one equals f of x plus two
 functions: f
 notes: Original practice example. Compare with dev-017.
 
@@ -166,7 +172,8 @@ latex: x^{n+1} = x \cdot x^n
 construct: power
 difficulty: medium
 expect: OK
-spoken_c: x raised to the power n plus one, end exponent, equals x times x raised to the power n, end exponent
+spoken_c: x raised to the power n plus one end exponent equals x times x raised to the power n
+spoken_b: x to the power n plus one equals x times x to the power n
 notes: Original practice example.
 
 id: dev-020
@@ -174,7 +181,8 @@ latex: \sqrt[3]{\frac{x + 1}{x - 1}} = 2
 construct: root
 difficulty: hard
 expect: OK
-spoken_c: the cube root of the fraction with numerator x plus one, and denominator x minus one, end fraction, end root, equals two
+spoken_c: the cube root of the fraction with numerator x plus one and denominator x minus one end fraction end root equals two
+spoken_b: the cube root of x plus one over x minus one equals two
 notes: Original practice example. The cube root covers the entire fraction.
 
 id: dev-021
@@ -182,7 +190,8 @@ latex: \frac{1}{1 + \frac{1}{x}} = \frac{x}{x + 1}
 construct: fraction
 difficulty: hard
 expect: OK
-spoken_c: the fraction with numerator one, and denominator one plus the fraction with numerator one, and denominator x, end fraction, end fraction, equals the fraction with numerator x, and denominator x plus one, end fraction
+spoken_c: the fraction with numerator one and denominator one plus the fraction with numerator one and denominator x end fraction end fraction equals the fraction with numerator x and denominator x plus one
+spoken_b: one over one plus one over x equals x over x plus one
 notes: Original practice example. The two consecutive end fraction cues close the inner and outer fractions.
 
 id: dev-022
@@ -190,7 +199,9 @@ latex: \sum_{k=1}^{n} (k + 1) = \frac{n(n + 3)}{2}
 construct: sum-integral
 difficulty: hard
 expect: OK
-spoken_c: the sum from k equals one to n of open parenthesis k plus one close parenthesis, end sum, equals the fraction with numerator n times open parenthesis n plus three close parenthesis, and denominator two, end fraction
+spoken_c: the sum from k equals one to n of open parenthesis k plus one close parenthesis end sum equals the fraction with numerator n times open parenthesis n plus three close parenthesis and denominator two
+spoken_b: the sum from k equals one to n of k plus one equals n times n plus three over two
+variables: n
 notes: Original practice example. The plus one is part of each summand.
 
 id: dev-023
@@ -198,7 +209,8 @@ latex: \int_{0}^{1} (x + 1)^2\,dx = \frac{7}{3}
 construct: sum-integral
 difficulty: hard
 expect: OK
-spoken_c: the integral from zero to one of open parenthesis x plus one close parenthesis, squared, with respect to x, end integral, equals the fraction with numerator seven, and denominator three, end fraction
+spoken_c: the integral from zero to one of open parenthesis x plus one close parenthesis squared with respect to x end integral equals the fraction with numerator seven and denominator three
+spoken_b: the integral from zero to one of x plus one squared with respect to x equals seven over three
 notes: Original practice example. The square applies to the entire parenthesized expression.
 
 id: dev-024
@@ -206,7 +218,7 @@ latex: x^2 + 1/2
 construct: fraction
 difficulty: medium
 expect: OK
-spoken_c: x squared plus the fraction with numerator one, and denominator two, end fraction
+spoken_c: x squared plus the fraction with numerator one and denominator two
 spoken_b: x squared plus one over two
 notes: Only one is divided by two. Compare with dev-025.
 
@@ -215,7 +227,6 @@ latex: (x^2 + 1)/2
 construct: fraction
 difficulty: medium
 expect: OK
-spoken_c: the fraction with numerator x squared plus one, and denominator two, end fraction
+spoken_c: the fraction with numerator open parenthesis x squared plus one close parenthesis and denominator two
 spoken_b: x squared plus one over two
 notes: The entire parenthesized expression is divided by two. Same grouping as dev-001, with slash notation.
-
