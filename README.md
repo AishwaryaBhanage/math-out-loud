@@ -4,7 +4,7 @@ A math reader for blind and low-vision STEM students that **checks its own speec
 
 Built for the TensorTonic × Gradium Voice Challenge (theme: "Say it right"), using Gradium's streaming text-to-speech and speech-to-text.
 
-> **Status: in progress.** The reading pipeline and the word check are built and tested. The retry step, the receipt and the evaluation are not built yet, so this README reports no accuracy numbers. See [Status](#status).
+> **Status: in progress.** The reading pipeline and the word check are built and tested. The retry step, the receipt and the evaluation are not built yet, so the results below are offline ones, with no audio accuracy numbers yet. See [Status](#status).
 
 ---
 
@@ -132,6 +132,72 @@ A caller can declare letters as functions or variables, which resolves the fourt
 
 **6. Retry, then report (planned).** When the check fails, a retry ladder will try alternative phrasing, then stronger cues and longer pauses, then slower speech. Every reading will end with a printed receipt: the equation, what was sent, what was heard, the verdict, and the Gradium session IDs.
 
+## How the self-check works
+
+The reader checks itself at four points. The first three need no audio; the fourth is the round trip through Gradium.
+
+| # | Check | Question it answers | Where |
+|---|---|---|---|
+| 1 | Conversion checks | Did the LaTeX survive conversion with every symbol and structure intact? | `conversion.py` |
+| 2 | Ambiguity flags | Does this notation have exactly one meaning? | `tree.py` |
+| 3 | Coverage check | Does the spoken form say every symbol exactly once? | `speech.py` |
+| 4 | Word check | Did the voice actually say those words? | `checker.py` |
+
+The word check is the round trip:
+
+1. The spoken form is sent to Gradium text-to-speech, which returns audio.
+2. That same audio is sent to Gradium speech-to-text, which returns a transcript.
+3. The transcript is compared, word by word, with the words the reader meant to say.
+4. Any difference is reported as missing, extra or changed.
+
+A real example from development. The reader sent "x squared plus one, all over two." and, on one run, the transcript came back as:
+
+```
+expected: x squared plus one all over two
+heard:    x squared plus one all over
+check:    missing: 'two'
+```
+
+A listener would have heard a fraction with no denominator. On four later runs of the same sentence the transcript was complete, so this is an occasional miss, and catching occasional misses is the reason the check runs on every reading.
+
+Two design choices keep the check honest:
+
+- **It is strict.** It forgives case, punctuation and digits written as numerals. It does not forgive sound-alikes such as "why" for "y"; those are reported and counted.
+- **It checks words, so the words carry the structure.** Checks 1 to 3 guarantee the spoken form is complete and unambiguous. Check 4 confirms the audio matches the spoken form. Together they link the audio back to the equation.
+
+What the check cannot tell: whether a mismatch came from the voice or from the transcriber. Both are reported the same way, and the hand-labelled sample in the evaluation is there to measure how often the transcriber is the one at fault.
+
+## Results on the 25 development equations
+
+These are offline results: they measure the reading pipeline, with no audio. **Audio pass rates on these equations have not been run yet.** Reproduce with `.venv/bin/python run_dataset.py`.
+
+| Measure | Result |
+|---|---|
+| Outcome matches the expected one (OK, FLAGGED or UNSUPPORTED) | 25 of 25 |
+| Read aloud (OK) | 20 |
+| Flagged as ambiguous | 2 |
+| Rejected as unsupported | 3 |
+| Groups of different equations that get identical words in plain speech | 5 groups (11 equations) |
+| Groups that get identical words with cues | 0 |
+
+The last two rows are the main result so far. In plain speech, 11 of the 20 readable equations cannot be told apart from at least one other equation in the set:
+
+| Sound identical in plain speech | Shared plain reading |
+|---|---|
+| `\frac{x^2+1}{2}`, `x^2 + 1/2`, `(x^2+1)/2` | x squared plus one over two |
+| `\sqrt{x+1} = 3`, `\sqrt{x} + 1 = 3` | the square root of x plus one equals three |
+| `(x+1)^2 = 9`, `x + 1^2 = 9` | x plus one squared equals nine |
+| `\frac{x+1}{y} = 2`, `x + \frac{1}{y} = 2` | x plus one over y equals two |
+| `f(x+1) = f(x) + 2`, `f(x) + 1 = f(x+2)` | f of x plus one equals f of x plus two |
+
+With cues, all 20 get a distinct reading.
+
+How to read these numbers:
+
+- The set was written to include look-alike pairs, so 11 of 20 is not an estimate of how common the problem is in textbooks.
+- The reader was developed against these 25 equations, so 25 of 25 shows the rules are consistent with the set, not that they generalise. The locked test set is for that.
+- The expected spoken forms in the file were produced by the reader and are being reviewed by hand, so "matches the approved wording" is not reported as a result.
+
 ## Try it
 
 Everything below runs offline and costs no credits.
@@ -139,7 +205,8 @@ Everything below runs offline and costs no credits.
 ```bash
 python -m venv .venv
 .venv/bin/pip install -r requirements.txt pytest
-.venv/bin/python -m pytest -q
+.venv/bin/python -m pytest -q          # 40 tests
+.venv/bin/python run_dataset.py        # the results table above
 ```
 
 ```python
@@ -153,7 +220,23 @@ print(read("a/bc").status)                 # FLAGGED
 print(read("a/bc").message)                # it is unclear how much of what follows the slash is divided
 ```
 
-Live speech needs a Gradium API key in the `GRADIUM_API_KEY` environment variable. `MockGradiumClient` has the same methods as the real client and makes no network calls, so the whole pipeline can be developed without spending credits.
+The full round trip, with the mock client standing in for Gradium:
+
+```python
+from call_log import CallLog
+from checker import check_words
+from gradium_client import MockGradiumClient      # swap for GradiumClient to go live
+from reader import read
+from speech import expected_words
+
+client = MockGradiumClient(CallLog())
+reading = read(r"\frac{x+1}{y} = 2")
+clip = client.speak_stream(reading.text, "any-voice-id")
+heard = client.transcribe(clip.wav)
+print(check_words(expected_words(reading.tokens), heard.text).report())   # MATCH
+```
+
+`MockGradiumClient` has the same methods as the real client and makes no network calls, so the whole pipeline can be developed without spending credits. For live speech, use `GradiumClient`, a real voice ID, and a Gradium API key in the `GRADIUM_API_KEY` environment variable. Each live call is written to `gradium_calls.jsonl` and counted against the budget limit.
 
 ## What is in the repo
 
@@ -168,6 +251,7 @@ Live speech needs a Gradium API key in the `GRADIUM_API_KEY` environment variabl
 | `gradium_client.py` | Gradium text-to-speech and speech-to-text, plus a mock client |
 | `call_log.py` | A log of every API call and a credit budget guard |
 | `dataset.py`, `dataset_dev.txt` | The development equations and their loader |
+| `run_dataset.py` | Offline results on a dataset |
 | `run_probe.py`, `probe_report.json` | The conversion probe and its results |
 | `test_core.py` | 40 offline tests |
 
@@ -204,7 +288,7 @@ The development set currently has 25 equations, including look-alike pairs such 
 
 ## Limitations
 
-- **No accuracy results yet.** The evaluation has not been run.
+- **No audio accuracy results yet.** The results above are offline; the spoken evaluation has not been run.
 - **Narrow scope.** Six notation types. No matrices, limits, vectors, accents, derivatives in fraction form, or multi-line equations.
 - **English only.**
 - **The check is only as good as the transcriber.** A transcription mistake can fail a correct reading, and the transcriber returns no confidence scores or word timings.
